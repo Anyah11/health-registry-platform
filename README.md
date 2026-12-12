@@ -1,171 +1,23 @@
-# 🐷 Pig Farm Management System
+# Health Research Registry & Multi-Region Data Platform
 
-A comprehensive web-based management system for pig farms built with Flask.
+A role-based clinical and epidemiology data registry built with Flask and paired with reference AWS Terraform modules for **PHIPA (Ontario)** and **PIPEDA (Federal)** compliance, regional data residency (`CA`, `AU`, `CH`), and file-level access auditing.
 
-![Python](https://img.shields.io/badge/python-3.8+-blue.svg)
-![Flask](https://img.shields.io/badge/flask-3.0.0-green.svg)
-![License](https://img.shields.io/badge/license-MIT-blue.svg)
+## Key Capabilities
+- **Role-Based Access Control (RBAC):** Individual accounts (`ADMIN` and jurisdiction-scoped `RESEARCHER` roles) preventing unauthorized cross-border data access.
+- **Multi-Jurisdiction Data Routing:** Tags and routes study cohorts to dedicated regional AWS planes (`ca-central-1` Montreal, `ap-southeast-2` Sydney, `eu-central-2` Zurich).
+- **Longitudinal Observation Tracking:** Records time-series survey/clinical metrics per de-identified participant with automated progression plots.
+- **PHIPA / PIPEDA Audit Trail:** Logs authentication events, individual record views, metric submissions, and dataset exports with timestamps and user attribution.
+- **Structured CSV Export:** One-click dataset export ready for downstream analysis in R, Python, or SAS.
 
-## ✨ Features
+## AWS Production Architecture (`terraform/`)
+- **Regional Isolation:** Parameterized Terraform configuration (`terraform/main.tf`) enforcing region-pinned S3 repositories (`ca-central-1`, `ap-southeast-2`, `eu-central-2`).
+- **Encryption at Rest & In Transit:** Customer-managed **AWS KMS** keys with automatic rotation and blocked public access.
+- **Tamper-Resistant Access Auditing:** **AWS CloudTrail S3 Data Events** shipped to an **S3 Object Lock** audit bucket to record every object read, write, and export.
+- **Analytic Environment Integration:** Designed to feed private-subnet **RStudio Server / JupyterLab** workspaces inside the same VPC so researchers analyze data without local PHI downloads.
 
-- 🔐 **User Authentication** - Secure login with admin/user roles
-- 🐖 **Pig Management** - Add, view, and track individual pigs
-- ⚖️ **Weight Tracking** - Record weights over time with visual charts
-- 📊 **Data Visualization** - Interactive charts showing weight progression
-- 📥 **CSV Export** - Export all data for analysis
-- 👥 **User Management** - Admin can add/remove users
-- 📱 **Responsive Design** - Works on desktop, tablet, and mobile
-
-## 🚀 Quick Start
-
-### Prerequisites
-
-- Python 3.8 or higher
-- pip (Python package manager)
-
-### Installation
+## Quick Start (Local Evaluation)
 
 1. **Clone the repository**
-```bash
-   git clone https://github.com/yourusername/pig-farm-manager.git
-   cd pig-farm-manager
-```
-
-2. **Create virtual environment**
-```bash
-   python -m venv venv
-   
-   # On Windows
-   venv\Scripts\activate
-   
-   # On Mac/Linux
-   source venv/bin/activate
-```
-
-3. **Install dependencies**
-```bash
-   pip install -r requirements.txt
-```
-
-4. **Set up environment variables**
-```bash
-   # Copy the example file
-   cp .env.example .env
-   
-   # Edit .env and change the values
-   nano .env
-```
-
-5. **Run the application**
-```bash
-   python app.py
-```
-
-6. **Access the application**
-   - Open browser: http://127.0.0.1:5000
-   - Default login: `admin` / `admin123`
-   - **⚠️ Change the default password immediately!**
-
-## 📁 Project Structure
-```
-pig_farm_project/
-├── app.py                 # Main application file
-├── requirements.txt       # Python dependencies
-├── .env.example          # Environment variables template
-├── .gitignore            # Git ignore rules
-├── README.md             # This file
-├── templates/            # HTML templates
-│   ├── base.html
-│   ├── login.html
-│   ├── dashboard.html
-│   ├── add_pig.html
-│   ├── pig_detail.html
-│   └── manage_users.html
-├── static/               # Static files
-│   ├── css/
-│   │   └── main.css
-│   └── js/
-│       ├── main.js
-│       ├── dashboard.js
-│       ├── forms.js
-│       └── pig-detail.js
-└── instance/             # Database (not in git)
-    └── pigfarm.db
-```
-
-## 🔧 Configuration
-
-### Environment Variables
-
-Create a `.env` file based on `.env.example`:
-```env
-SECRET_KEY=your-secret-key-here
-DATABASE_URI=sqlite:///pigfarm.db
-FLASK_DEBUG=False
-ADMIN_USERNAME=admin
-ADMIN_PASSWORD=your-secure-password
-```
-
-### Generate Secret Key
-```python
-import secrets
-print(secrets.token_hex(32))
-```
-
-## 📖 Usage
-
-### Admin Features
-- Create and manage user accounts
-- Access all system features
-- Export data to CSV
-
-### User Features
-- Add new pigs
-- Record weight measurements
-- View weight progression charts
-- Mark pigs as slaughtered
-
-## 🛠️ Technologies Used
-
-- **Backend**: Flask, SQLAlchemy
-- **Frontend**: Bootstrap 5, JavaScript
-- **Database**: SQLite
-- **Charts**: Matplotlib
-- **Authentication**: Werkzeug Security
-
-## 🔒 Security Notes
-
-- Never commit `.env` file to Git
-- Change default admin password immediately
-- Use strong passwords for production
-- Set `FLASK_DEBUG=False` in production
-- Use HTTPS in production
-
-## 📊 Database Schema
-
-### Users Table
-- `id` (Primary Key)
-- `username` (Unique)
-- `password` (Hashed)
-- `is_admin` (Boolean)
-
-### Pigs Table
-- `id` (Primary Key, Manual Entry)
-- `name` (Optional)
-- `dob` (Date of Birth)
-- `sex` (Male/Female)
-- `breed` (Pig Breed)
-- `kill_date` (Optional)
-- `status` (ALIVE/SLAUGHTERED)
-
-### Weights Table
-- `id` (Primary Key, Auto-increment)
-- `pig_id` (Foreign Key)
-- `weight` (Float)
-- `date` (Date)
-
-## 🤝 Contributing
-
-Contributions are welcome! Please feel free to submit a Pull Request.
-
-
+   ```bash
+   git clone [https://github.com/Anyah11/health-registry-platform.git](https://github.com/Anyah11/health-registry-platform.git)
+   cd health-registry-platform

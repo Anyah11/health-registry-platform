@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Enroll Participant | Health Research Registry{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h4 class="mb-3">Enroll De-Identified Study Participant</h4>
+        <form method="POST">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Subject ID (De-identified)</label>
+              <input type="text" name="subject_id" class="form-control" placeholder="e.g., SUBJ-CA-002" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Data Residency Jurisdiction</label>
+              {% if user.role == 'ADMIN' %}
+              <select name="jurisdiction" class="form-select">
+                {% for code, label in region_map.items() %}
+                <option value="{{ code }}">{{ code }} — {{ label }}</option>
+                {% endfor %}
+              </select>
+              {% else %}
+              <input type="text" class="form-control" value="{{ user.jurisdiction }} — {{ region_map[user.jurisdiction] }}" disabled>
+              {% endif %}
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Research Site / Hospital</label>
+              <input type="text" name="site_name" class="form-control" placeholder="Health Sciences North" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Study Cohort</label>
+              <input type="text" name="cohort" class="form-control" placeholder="Cohort A - Outcomes" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Date of Birth</label>
+              <input type="date" name="dob" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Biological Sex</label>
+              <select name="sex" class="form-select">
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other / Undisclosed</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Protocol Notes</label>
+              <textarea name="notes" class="form-control" rows="2"></textarea>
+            </div>
+          </div>
+          <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Enroll & Route Record</button>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary">Cancel</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

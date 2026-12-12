@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}Cohort Dashboard | Health Research Registry{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h3 class="mb-0">Study Registry & Regional Data Routing</h3>
+    <p class="text-muted small mb-0">Enforcing localized residency across Canada, Australia, and Switzerland</p>
+  </div>
+  <a href="{{ url_for('enroll_participant') }}" class="btn btn-primary">+ Enroll Participant</a>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="text-muted small">Visible Cohort Size</div>
+        <h3 class="mb-0">{{ participants|length }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="text-muted small">Active Participants</div>
+        <h3 class="text-success mb-0">{{ active_count }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <div class="text-muted small">Completed Protocol</div>
+        <h3 class="text-primary mb-0">{{ completed_count }}</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% if user.role == 'ADMIN' %}
+<div class="mb-3 d-flex gap-2 align-items-center">
+  <span class="small fw-semibold text-muted">Filter AWS Residency Region:</span>
+  <a href="{{ url_for('dashboard', region='ALL') }}" class="btn btn-sm {{ 'btn-dark' if selected_region == 'ALL' else 'btn-outline-dark' }}">All Regions</a>
+  {% for code, label in region_map.items() %}
+  <a href="{{ url_for('dashboard', region=code) }}" class="btn btn-sm {{ 'btn-primary' if selected_region == code else 'btn-outline-primary' }}">{{ code }}</a>
+  {% endfor %}
+</div>
+{% endif %}
+
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Subject ID</th>
+          <th>Jurisdiction & AWS Region</th>
+          <th>Research Site</th>
+          <th>Cohort</th>
+          <th>Latest Metric</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in participants %}
+        <tr>
+          <td class="fw-semibold">{{ p.id }}</td>
+          <td><span class="badge bg-info text-dark">{{ p.jurisdiction }}</span> <small class="text-muted">{{ region_map[p.jurisdiction] }}</small></td>
+          <td>{{ p.site_name }}</td>
+          <td>{{ p.cohort }}</td>
+          <td>{{ p.get_latest_score() if p.get_latest_score() is not none else '—' }}</td>
+          <td><span class="badge {{ 'bg-success' if p.status == 'ACTIVE' else 'bg-secondary' }}">{{ p.status }}</span></td>
+          <td class="text-end"><a href="{{ url_for('participant_detail', subject_id=p.id) }}" class="btn btn-sm btn-outline-primary">Open Record</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="7" class="text-center text-muted py-4">No participants enrolled for this jurisdiction.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}PHIPA / PIPEDA Audit Logs{% endblock %}
+{% block content %}
+<div class="mb-3">
+  <h3 class="mb-0">PHIPA & PIPEDA Access Audit Trail</h3>
+  <p class="text-muted small">Immutable record of authentication, participant record views, metric submissions, and dataset exports</p>
+</div>
+<div class="card shadow-sm">
+  <div class="table-responsive">
+    <table class="table table-sm table-striped mb-0">
+      <thead class="table-dark">
+        <tr>
+          <th>Timestamp (UTC)</th>
+          <th>User</th>
+          <th>Action</th>
+          <th>Resource ID</th>
+          <th>Jurisdiction</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for log in logs %}
+        <tr>
+          <td class="small">{{ log.timestamp.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+          <td class="fw-semibold">{{ log.username }}</td>
+          <td><span class="badge bg-secondary">{{ log.action }}</span></td>
+          <td><code>{{ log.resource_id or '—' }}</code></td>
+          <td>{{ log.jurisdiction or '—' }}</td>
+          <td class="small text-muted">{{ log.details or '' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

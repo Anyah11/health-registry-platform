@@ -12,6 +12,13 @@ import io
 import os
 from dotenv import load_dotenv
 
+from matplotlib.path import Path
+
+def patched_deepcopy(self, memo):
+    return Path(self.vertices.copy(), self.codes.copy() if self.codes is not None else None)
+
+Path.__deepcopy__ = patched_deepcopy
+
 load_dotenv()
 
 app = Flask(__name__)

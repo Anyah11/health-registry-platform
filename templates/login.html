@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Sign In | Health Research Registry{% endblock %}
+{% block content %}
+<div class="row justify-content-center mt-5">
+  <div class="col-md-5">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h4 class="card-title mb-1">Researcher Authentication</h4>
+        <p class="text-muted small mb-4">Role-based access with PHIPA / PIPEDA audit logging</p>
+        <form method="POST">
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" required autofocus>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+          </div>
+          <button type="submit" class="btn btn-primary w-100">Sign In</button>
+        </form>
+        <hr>
+        <div class="small text-muted">
+          <strong>Demo Accounts:</strong><br>
+          Global Admin: <code>admin</code> / <code>AdminPass2027!</code><br>
+          Australia Researcher (AU-locked): <code>researcher_au</code> / <code>Research2027!</code>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
